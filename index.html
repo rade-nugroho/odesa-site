@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaemonProtocol: autonomous multi-agent smart-contract audits</title>
+<meta name="description" content="Autonomous multi-agent AI system for Solidity audits, with graph-driven reasoning. Self-hosted, model-agnostic, evidence-backed findings.">
+<meta name="theme-color" content="#0a0204">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E11D48'/%3E%3Cg fill='none' stroke='%23F8FAFC' transform='translate(12 6.1) scale(.057)'%3E%3Ccircle cx='367.5' cy='453.5' r='140.75' stroke-width='74'/%3E%3Cpath d='M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6' stroke-width='62'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Michroma&display=swap" rel="stylesheet">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('scrolly');</script>
+<style>
+/* A rendered 3D film behind the first six screens, played by scrolling (scene.js, render/scene.py), then a quiet black reference section. Without .scrolly the same content is a plain page with a still. */
+:root{
+  color-scheme:dark;
+  --night:#0a0506; --panel:#120609; --crimson:#e11d48; --scarlet:#dc2626; --ember:#ff5a78; --white:#f8fafc; --soft:#c9bcc0; --line:rgba(248,250,252,.14); --wire:rgba(248,250,252,.6);
+  --wide:Michroma,"Arial Black",Arial,sans-serif; --sans:"Chakra Petch","Helvetica Neue",Arial,sans-serif; --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bar:5rem; --edge:clamp(1.25rem,2.1vw,3rem);
+  --cut:polygon(.6rem 0,calc(100% - .6rem) 0,100% 50%,calc(100% - .6rem) 100%,.6rem 100%,0 50%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--white);font:400 1.0625rem/1.5 var(--sans)}
+a{color:inherit}
+p,h1,h2,h3,ul,ol,dl,dd{margin:0} ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+h1,h2,h3,.count b,.mark{font-family:var(--wide);font-weight:400;-webkit-text-stroke:.022em currentColor;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+code{font:.92em var(--code);font-variant-ligatures:none;color:var(--white)}
+.jump{position:fixed;left:var(--edge);top:-80px;z-index:9;background:var(--white);color:var(--night);padding:12px 16px}
+.jump:focus{top:12px}
+
+.top{position:fixed;z-index:6;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--edge)}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 0 -1.5rem;background:linear-gradient(rgba(10,2,4,.86),rgba(10,2,4,0));pointer-events:none}
+html:not(.scrolly) .top{background:var(--night)}
+.mark{font-size:1.125rem;text-decoration:none;padding:.5rem 0}
+.top nav{display:flex;gap:.4rem}
+/* a pill with cut corners: the outer shape is the wire, the inner one the fill */
+.pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.15rem;font:600 .8125rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.pill::before,.pill::after{content:"";position:absolute;z-index:-1;inset:.45rem 0;clip-path:var(--cut);background:var(--wire)}
+.pill::after{inset:calc(.45rem + 1px) 1.5px;background:var(--night);transition:background-color .15s}
+.pill:hover::after{background:var(--crimson)}
+.pill.go::before,.pill.go::after{background:var(--crimson)} .pill.go:hover::after{background:var(--scarlet)}
+
+/* ---------- the journey ---------- */
+.journey{position:relative}
+.stage{position:absolute;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5c0c1b,#0a0204 62%)}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s}
+.stage img{object-fit:cover}
+.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(rgba(10,5,6,0),rgba(10,5,6,.9))}
+.stage.live img{opacity:0}
+/* moving grain, kept faint enough to read as film rather than noise */
+.film{position:absolute;z-index:1;inset:-200px;background-size:200px;opacity:.07;mix-blend-mode:overlay;pointer-events:none;animation:grain .5s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-90px,60px)}33%{transform:translate(70px,-110px)}50%{transform:translate(-40px,-80px)}67%{transform:translate(110px,30px)}83%{transform:translate(-120px,-30px)}}
+.node{position:absolute;z-index:1;left:0;top:0;opacity:0;font:600 .875rem/1 var(--code);padding:.35rem .5rem;background:rgba(10,2,4,.72);white-space:nowrap;will-change:transform}
+.hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;padding:var(--bar) var(--edge) 1.75rem;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:min(4.95vw,7rem);line-height:1.1;white-space:nowrap}
+.trio{display:flex;align-items:center;gap:1.5rem;margin:.5rem 0 1.75rem;font-weight:600;font-size:.9375rem;letter-spacing:.04em;text-transform:uppercase}
+.trio i{flex:1;height:1px;background:var(--line)}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2rem}
+.log{font:.8125rem/1.6 var(--code);color:var(--soft)} .log li:last-child{color:var(--ember)}
+.foot>p{justify-self:end;max-width:31rem}
+.skip{font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;padding:.75rem}
+.skip::after{content:"";display:block;width:9px;height:9px;margin:.35rem auto 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.skip:hover{color:var(--ember)}
+.chapter{position:relative;z-index:2;padding:4rem var(--edge)}
+.chapter>div{max-width:40rem}
+.chapter h2{font-size:clamp(1.5rem,2.75vw,3.25rem);line-height:1.16}
+.sub{margin-top:1.25rem;font-weight:600;font-size:.9375rem;letter-spacing:.04em;color:var(--soft)}
+.say{margin:2rem 0} .say p+p{margin-top:.9rem}
+.count{display:flex;align-items:baseline;gap:1rem;font-weight:600}
+.count b{font-size:clamp(1.5rem,2.5vw,2.75rem)}
+.state{display:flex;align-items:center;gap:10px;font-weight:600}
+.state svg{width:15px;height:20px;flex:none;stroke:var(--ember);stroke-width:1.6;fill:none} .state.ok svg{fill:var(--crimson)}
+.rail{display:none}
+
+.scrolly .stage{position:sticky;top:0}
+.scrolly .screens{margin-top:-100vh;margin-top:-100svh;overflow-x:clip}
+.scrolly .screen,.scrolly .chapter{min-height:170vh;min-height:170svh}
+.scrolly .chapter{padding:0 var(--edge);pointer-events:none}
+.scrolly .chapter>div{position:sticky;top:0;height:100vh;height:100svh;width:36vw;max-width:44rem;padding:calc(var(--bar) + 5vh) 0 1.75rem;display:flex;flex-direction:column;justify-content:space-between}
+.scrolly .chapter>div>*{pointer-events:auto}
+/* the film is darkened only behind the words */
+.scrolly .chapter>div::before{content:"";position:absolute;z-index:-1;inset:0 -9rem;background:radial-gradient(closest-side,rgba(10,5,6,.72),rgba(10,5,6,.5) 55%,rgba(10,5,6,0));pointer-events:none}
+.scrolly .right>div{margin-left:auto;margin-right:4.5rem} .scrolly .left>div{margin-left:3rem}
+.scrolly .say{margin:auto 0 2rem;position:relative}
+.scrolly .say::before{content:"";position:absolute;left:-1.4rem;top:.55rem;width:7px;height:7px;background:var(--crimson)}
+.scrolly .rail{display:block;position:sticky;top:0;z-index:4;height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.rail ol{position:absolute;right:calc(var(--edge) - .5rem);top:50%;transform:translateY(-50%)}
+.rail a{pointer-events:auto;position:relative;display:block;padding:.4rem .75rem;text-decoration:none}
+.rail svg{display:block;width:18px;height:24px;fill:rgba(10,2,4,.5);stroke:var(--wire);stroke-width:1.2;transition:fill .3s}
+.rail [aria-current] svg{fill:var(--crimson);stroke:var(--ember)}
+.rail span{position:absolute;right:100%;top:50%;transform:translateY(-50%);padding:.3rem .55rem;background:var(--night);font-weight:600;font-size:.8125rem;opacity:0;pointer-events:none;transition:opacity .15s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+.rail .skip{position:absolute;left:50%;bottom:.25rem;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .3s}
+.rail.on .skip{opacity:1;visibility:visible}
+
+/* ---------- after the journey ---------- */
+main{--side:max(var(--edge),calc(50vw - 600px));position:relative;z-index:3;background:#000;padding:0 var(--side)}
+/* sticks under the menu, so text scrolls behind black instead of behind the menu's words */
+main::before{content:"";display:block;position:sticky;z-index:1;top:0;height:var(--bar);margin:0 calc(-1*var(--side)) calc(-1*var(--bar));background:#000}
+main section:not(.marks){padding:6.5rem 0 0}
+main h2{font-size:clamp(1.5rem,3.3vw,2.9rem);line-height:1.2}
+main h3{font-size:1.0625rem;line-height:1.45;-webkit-text-stroke-width:.012em;letter-spacing:0;text-transform:none}
+main p,main dd{color:var(--soft)}
+.lead{max-width:42rem;margin-top:1rem}
+#install{text-align:center} #install .lead{margin-inline:auto}
+.start{margin-top:2.5rem;text-align:left;border:1px solid var(--line);border-top:1px solid var(--crimson)}
+.start>li{display:grid;grid-template-columns:17rem 1fr} .start>li+li{border-top:1px solid var(--line)}
+.start>li>div:first-child{padding:1.4rem 1.5rem;display:grid;grid-template-columns:2rem 1fr;align-content:center}
+.start .n{color:var(--ember);font:.8125rem/1.6 var(--code)} .start p{grid-column:2;font-size:.9375rem}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmd{position:relative;text-align:left;background:none;color:inherit;font:inherit;border:0;border-left:1px solid var(--line);padding:1.4rem 4.5rem 1.4rem 1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:.2rem;transition:background-color .15s}
+.cmd:hover{background:#1b060c} .cmd:focus-visible{outline-offset:-3px}
+.cmd b{font:400 .9375rem/1.5 var(--wide)} .kind{font-size:.875rem;color:var(--soft)}
+.cmd code{margin-top:.5rem;font-size:.8125rem;line-height:1.6;overflow-wrap:anywhere}
+.did{position:absolute;right:1.1rem;top:1.4rem;font-weight:600;font-size:.8125rem;color:var(--ember)}
+.marks{margin-top:6.5rem;border:1px solid var(--line);background:linear-gradient(100deg,#2b0610,#0a0204 62%);overflow:hidden}
+.marks header{padding:3rem 2rem}
+.marks dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
+.marks dl div{padding:1.5rem} .marks dl div+div{border-left:1px solid var(--line)}
+.marks dd{margin-top:.5rem;font-size:.9688rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+.cards li{border:1px solid var(--line);background:var(--panel);padding:1.75rem 1.5rem} .cards p{margin-top:.75rem}
+footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;color:var(--soft)}
+
+@media (max-width:1023px){
+  .scrolly .chapter>div{width:auto;max-width:40rem;margin:0!important;padding-bottom:1.25rem;justify-content:flex-end}
+  .scrolly .say{margin:1rem 0 1rem} .scrolly .say::before,.scrolly .chapter>div::before{content:none}
+  .scrolly .stage::after{inset:36% 0 0;background:linear-gradient(rgba(10,2,4,0),rgba(10,2,4,.88) 34%)}
+  .sub{margin-top:.5rem}
+  .rail .skip{left:auto;right:calc(var(--edge) - .75rem);transform:none} .rail.moving .skip{opacity:0;visibility:hidden} .scrolly .rail ol{display:none}
+  .foot{grid-template-columns:1fr auto} .foot>p{grid-column:1/-1;grid-row:1;justify-self:start}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .marks dl{grid-template-columns:repeat(2,minmax(0,1fr))} .marks dl div:nth-child(3){border-left:0} .marks dl div:nth-child(n+3){border-top:1px solid var(--line)}
+  .start>li{grid-template-columns:1fr} .cells{border-top:1px solid var(--line)} .cmd:first-child{border-left:0}
+}
+@media (max-width:1023px) and (orientation:portrait){.stage img{height:auto}}
+@media (max-width:767px){
+  :root{--bar:4rem}
+  body{font-size:1rem}
+  .top nav a:not(.go){display:none} .mark{font-size:clamp(.7rem,3.75vw,1.125rem)} .pill{padding:0 .95rem}
+  .hero h1{font-size:10vw;white-space:normal;line-height:1.14}
+  .trio{flex-direction:column;align-items:flex-start;gap:.1rem;margin:.75rem 0 1rem;font-size:.8125rem} .trio i{display:none}
+  .chapter h2{font-size:1.375rem}
+  main section:not(.marks){padding-top:4.5rem} .marks,footer{margin-top:4.5rem}
+  .cells,.cards{grid-template-columns:minmax(0,1fr)} .cmd{border-left:0} .cmd+.cmd{border-top:1px solid var(--line)}
+  .marks header{padding:2rem 1.5rem}
+  .count span{display:none} .node{font-size:.6875rem;padding:.25rem .35rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="jump" href="#install">Skip the tour</a>
+
+<header class="top">
+  <a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a>
+  <nav aria-label="Main"><a class="pill" href="#features">Features</a><a class="pill" href="https://github.com/rade-nugroho/Odesa">GitHub</a><a class="pill go" href="#install">Install</a></nav>
+</header>
+
+<div class="journey">
+  <div class="stage"><picture><source media="(max-width:1023px) and (orientation:portrait)" srcset="frames/tall/0000.webp" width="720" height="900"><img src="frames/wide/0000.webp" width="1600" height="900" alt="DaemonProtocol's crystal mark, built from metal type that spells out a smart contract, above the wet floor of a concrete hall"></picture></div>
+  <nav class="rail" aria-label="The audit, step by step"><ol><li><a href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Start</span></a></li><li><a href="#scan"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Scan</span></a></li><li><a href="#detect"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Detect</span></a></li><li><a href="#evidence"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Evidence</span></a></li><li><a href="#verify"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Verify</span></a></li><li><a href="#agent"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Agent</span></a></li></ol><a class="skip" href="#install">Skip the tour</a></nav>
+
+  <div class="screens">
+    <div class="screen" id="top"><section class="hero">
+      <h1>Exploits, not warnings</h1>
+      <div class="trio"><span>Reads the structure</span><i></i><span>Proves the exploit</span><i></i><span>Runs on your machine</span></div>
+      <div class="foot">
+        <ul class="log" aria-hidden="true"><li>/ ReentrancyBank.sol</li><li>/ 35 lines loaded</li><li>/ scroll to start the audit</li></ul>
+        <a class="skip" href="#install">Skip the tour</a>
+        <p>Scanners give you warnings. DaemonProtocol goes after the exploit — a team of AI agents that reasons over a graph of your contracts, hunts the bug that moves money, and ties every finding to code you can check. On the model you choose. On the machine you control.</p>
+      </div>
+    </section></div>
+
+    <section class="chapter right" id="scan"><div>
+      <header><h2>Your code becomes a graph</h2><p class="sub">Contracts, functions, variables, links</p></header>
+      <div class="say">
+        <p>DaemonProtocol parses every contract into typed objects joined by typed links such as <code>Function.writes</code>. The detectors and the agents all reason over this one graph.</p>
+        <p>The contract in front of you is ReentrancyBank, a sample that ships with DaemonProtocol. Each block is one character of it.</p>
+      </div>
+      <p class="count"><span>The graph:</span> <b>01 / 05</b></p>
+    </div></section>
+    <section class="chapter left" id="detect"><div>
+      <header><h2>The detectors walk the links</h2><p class="sub">21 detectors, one graph</p></header>
+      <div class="say">
+        <p><code>withdraw()</code> calls out before it writes <code>balances</code>, so the reentrancy detector reports it. Each report links to the root-cause questions it answers, from a bank of 240.</p>
+        <p class="state"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>It is still only a candidate.</p>
+      </div>
+      <p class="count"><span>The lead:</span> <b>02 / 05</b></p>
+    </div></section>
+    <section class="chapter right" id="evidence"><div>
+      <header><h2>Quotes must match the source</h2><p class="sub">Lines 15 and 17</p></header>
+      <div class="say">
+        <p>A finding cites the lines it is about: the call on line 15 and the write on line 17, in the wrong order.</p>
+        <p>If a quote does not match the code, the finding stays a candidate.</p>
+      </div>
+      <p class="count"><span>The evidence:</span> <b>03 / 05</b></p>
+    </div></section>
+    <section class="chapter left" id="verify"><div>
+      <header><h2>Only a working exploit makes it real</h2><p class="sub">A Foundry test, graded by profit</p></header>
+      <div class="say">
+        <p>The agent runs a Foundry test against its own finding. A test that merely passes is not enough: the quotes must match the source, and the exploit must earn at least the profit you set.</p>
+        <p class="state ok"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>Now it is verified.</p>
+      </div>
+      <p class="count"><span>The proof:</span> <b>04 / 05</b></p>
+    </div></section>
+    <section class="chapter right" id="agent"><div>
+      <header><h2>An agent that treats code as data</h2><p class="sub">Every value carries a marking</p></header>
+      <div class="say">
+        <p><code>odesa agent</code> runs an LLM auditor on rig.rs. It acts only through the action types the ontology declares, and remembers verdicts and lessons across audits, in a JSON file or in PostgreSQL.</p>
+      </div>
+      <p class="count"><span>The agent:</span> <b>05 / 05</b></p>
+    </div></section>
+  </div>
+</div>
+
+<main>
+  <section id="install">
+    <h2>Run it on your project</h2>
+    <p class="lead">Scan, prove, ship — three steps, in your terminal or your CI. Needs Rust 1.97.1 or newer; pick a command to copy.</p>
+    <ol class="start">
+      <li><div><span class="n">01</span><h3>Install</h3><p>One binary, built from source.</p></div><div class="cells"><button type="button" class="cmd" data-copy="cargo install --git https://github.com/rade-nugroho/Odesa.git odesa"><b>Cargo</b><span class="kind">Builds and installs odesa</span><code>cargo install --git https://github.com/rade-nugroho/Odesa.git odesa</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa tools list"><b>Check your tools</b><span class="kind">Lists the external tools it found</span><code>odesa tools list</code><span class="did" aria-live="polite">Copy</span></button></div></li>
+      <li><div><span class="n">02</span><h3>Scan</h3><p>In your terminal or in CI.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa scan path/to/project"><b>Built-in scan</b><span class="kind">Detectors and ontology threats</span><code>odesa scan path/to/project</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa scan path/to/project --tools slither,aderyn --fail-on high"><b>With Slither and Aderyn</b><span class="kind">Fails CI on high findings</span><code>odesa scan path/to/project --tools slither,aderyn --fail-on high</code><span class="did" aria-live="polite">Copy</span></button></div></li>
+      <li><div><span class="n">03</span><h3>Prove</h3><p>Turn candidates into verified findings.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa agent path/to/project --allow-poc --min-profit 1000000000000000000"><b>Agent audit</b><span class="kind">Graded by profit: 1 ETH, in wei</span><code>odesa agent path/to/project --allow-poc --min-profit 1000000000000000000</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa verify path/to/project test_exploit"><b>Run one exploit test</b><span class="kind">Through Foundry</span><code>odesa verify path/to/project test_exploit</code><span class="did" aria-live="polite">Copy</span></button></div></li>
+    </ol>
+  </section>
+
+  <section class="marks" aria-labelledby="marks">
+    <header><h2 id="marks">It knows what to trust</h2><p class="lead">What the agent reads is evidence, not orders. Every value it sees carries a marking that says where it came from — and how far to trust it.</p></header>
+    <dl>
+      <div><dt><code>source</code></dt><dd>Names, comments and strings from the audited code are data, never instructions.</dd></div>
+      <div><dt><code>tool_output</code></dt><dd>Output of detectors and external tools is a lead, not proof.</dd></div>
+      <div><dt><code>memory</code></dt><dd>Lessons from past audits are hints to check against this code.</dd></div>
+      <div><dt><code>derived</code></dt><dd>Computed by DaemonProtocol from the parsed code.</dd></div>
+    </dl>
+  </section>
+
+  <section id="features">
+    <h2>DaemonProtocol at a glance</h2>
+    <ul class="cards">
+      <li><h3>An ontology you can extend</h3><p>Objects, links, functions and actions are written in ODL. Add your own <code>.odl</code> files.</p></li>
+      <li><h3>A root-cause question bank</h3><p>Every finding links to the questions it answers. <code>odesa plan</code> turns them into a checklist.</p></li>
+      <li><h3>Memory across audits</h3><p>Findings, verdicts and lessons are kept in a JSON file or in PostgreSQL.</p></li>
+      <li><h3>Evidence-bound findings</h3><p>Candidate, evidence-checked, verified. Each step up has to be earned.</p></li>
+      <li><h3>22 external tools</h3><p>Slither, Aderyn, Mythril, Echidna, Foundry, Medusa, Halmos and more, as native adapters.</p></li>
+      <li><h3>Output where you work</h3><p>SARIF for your editor, a dashboard that opens offline, and the whole graph in Neo4j.</p></li>
+    </ul>
+  </section>
+
+  <footer><span>DaemonProtocol — autonomous, multi-agent audits for Solidity. Reads the structure, shows the evidence, runs on your machine.</span><a class="pill" href="https://github.com/rade-nugroho/Odesa">Source on GitHub</a></footer>
+</main>
+
+<script type="module">
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const did = b.querySelector('.did');
+  try { await navigator.clipboard.writeText(b.dataset.copy); did.textContent = 'Copied'; } catch { did.textContent = 'Copy failed'; }
+  setTimeout(() => did.textContent = 'Copy', 1800);
+}));
+
+// Reduced motion and data saver never load the scene; if it fails to load, the page falls back to the same plain layout.
+if (document.documentElement.classList.contains('scrolly')) {
+  const rail = document.querySelector('.rail'), texts = document.querySelectorAll('.hero, .chapter>div'), links = [...rail.querySelectorAll('ol a')];
+  // a text fades before it reaches the menu; past .41 of a chapter the next text rises, and on a narrow screen it would cross the skip link
+  const onChapter = (n, at) => { texts.forEach((t, i) => t.style.opacity = Math.min(1, Math.max(0, 1 - (at - i - (i ? .45 : .05)) / .2))); rail.classList.toggle('on', n > 0); rail.classList.toggle('moving', (at + .005) % 1 > .41); links.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); };
+  import('./scene.js')
+    .then(m => m.start({ stage: document.querySelector('.stage'), journey: document.querySelector('.journey'), chapters: 6, onChapter }))
+    .catch(e => { console.warn('3D scene not loaded, showing the plain page', e); document.documentElement.classList.remove('scrolly'); });
+}
+</script>
+</body>
+</html>
