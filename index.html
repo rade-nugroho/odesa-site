@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DaemonProtocol: autonomous multi-agent smart-contract audits</title>
-<meta name="description" content="Autonomous multi-agent AI system for Solidity audits, with graph-driven reasoning. Self-hosted, model-agnostic, evidence-backed findings.">
+<title>DaemonProtocol: AI smart-contract audits that prove the bug</title>
+<meta name="description" content="AI auditors that look for the bugs that could drain your smart contract, and prove each one with a working attack. Runs on your own machine, with the AI model you pick.">
 <meta name="theme-color" content="#0a0204">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E11D48'/%3E%3Cg fill='none' stroke='%23F8FAFC' transform='translate(12 6.1) scale(.057)'%3E%3Ccircle cx='367.5' cy='453.5' r='140.75' stroke-width='74'/%3E%3Cpath d='M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6' stroke-width='62'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +120,7 @@ main p,main dd{color:var(--soft)}
 .marks header{padding:3rem 2rem}
 .marks dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
 .marks dl div{padding:1.5rem} .marks dl div+div{border-left:1px solid var(--line)}
-.marks dd{margin-top:.5rem;font-size:.9688rem}
+.marks dt{font-weight:600} .marks dd{margin-top:.5rem;font-size:.9688rem}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
 .cards li{border:1px solid var(--line);background:var(--panel);padding:1.75rem 1.5rem} .cards p{margin-top:.75rem}
 footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;color:var(--soft)}
@@ -162,57 +162,57 @@ footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line
 
 <div class="journey">
   <div class="stage"><picture><source media="(max-width:1023px) and (orientation:portrait)" srcset="frames/tall/0000.webp" width="720" height="900"><img src="frames/wide/0000.webp" width="1600" height="900" alt="DaemonProtocol's crystal mark, built from metal type that spells out a smart contract, above the wet floor of a concrete hall"></picture></div>
-  <nav class="rail" aria-label="The audit, step by step"><ol><li><a href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Start</span></a></li><li><a href="#scan"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Scan</span></a></li><li><a href="#detect"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Detect</span></a></li><li><a href="#evidence"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Evidence</span></a></li><li><a href="#verify"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Verify</span></a></li><li><a href="#agent"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Agent</span></a></li></ol><a class="skip" href="#install">Skip the tour</a></nav>
+  <nav class="rail" aria-label="The audit, step by step"><ol><li><a href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Start</span></a></li><li><a href="#scan"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Map</span></a></li><li><a href="#detect"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Find</span></a></li><li><a href="#evidence"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Check</span></a></li><li><a href="#verify"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Prove</span></a></li><li><a href="#agent"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Auditor</span></a></li></ol><a class="skip" href="#install">Skip the tour</a></nav>
 
   <div class="screens">
     <div class="screen" id="top"><section class="hero">
-      <h1>Exploits, not warnings</h1>
-      <div class="trio"><span>Reads the structure</span><i></i><span>Proves the exploit</span><i></i><span>Runs on your machine</span></div>
+      <h1>Proof, not warnings</h1>
+      <div class="trio"><span>Reads all your code</span><i></i><span>Proves every bug</span><i></i><span>Runs on your machine</span></div>
       <div class="foot">
         <ul class="log" aria-hidden="true"><li>/ ReentrancyBank.sol</li><li>/ 35 lines loaded</li><li>/ scroll to start the audit</li></ul>
         <a class="skip" href="#install">Skip the tour</a>
-        <p>Scanners give you warnings. DaemonProtocol goes after the exploit — a team of AI agents that reasons over a graph of your contracts, hunts the bug that moves money, and ties every finding to code you can check. On the model you choose. On the machine you control.</p>
+        <p>Most audit tools hand you a long list of warnings and leave you to guess which ones matter. DaemonProtocol is a team of AI auditors that looks for the bugs that could drain your smart contract, then proves each one with a working attack. It runs on your own machine, with the AI model you pick.</p>
       </div>
     </section></div>
 
     <section class="chapter right" id="scan"><div>
-      <header><h2>Your code becomes a graph</h2><p class="sub">Contracts, functions, variables, links</p></header>
+      <header><h2>First, it maps your code</h2><p class="sub">Every contract, function and variable</p></header>
       <div class="say">
-        <p>DaemonProtocol parses every contract into typed objects joined by typed links such as <code>Function.writes</code>. The detectors and the agents all reason over this one graph.</p>
+        <p>DaemonProtocol reads every contract and draws a map of it: which function calls which, and which one changes what. Everything after this works from that one map.</p>
         <p>The contract in front of you is ReentrancyBank, a sample that ships with DaemonProtocol. Each block is one character of it.</p>
       </div>
-      <p class="count"><span>The graph:</span> <b>01 / 05</b></p>
+      <p class="count"><span>The map:</span> <b>01 / 05</b></p>
     </div></section>
     <section class="chapter left" id="detect"><div>
-      <header><h2>The detectors walk the links</h2><p class="sub">21 detectors, one graph</p></header>
+      <header><h2>Then it looks for known mistakes</h2><p class="sub">21 built-in checks</p></header>
       <div class="say">
-        <p><code>withdraw()</code> calls out before it writes <code>balances</code>, so the reentrancy detector reports it. Each report links to the root-cause questions it answers, from a bank of 240.</p>
+        <p>Here, <code>withdraw()</code> sends money out before it updates <code>balances</code>. That order is a classic way to get drained, called reentrancy, so a check flags it. Each flag comes with the questions an auditor would ask about it, from a bank of 240.</p>
         <p class="state"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>It is still only a candidate.</p>
       </div>
       <p class="count"><span>The lead:</span> <b>02 / 05</b></p>
     </div></section>
     <section class="chapter right" id="evidence"><div>
-      <header><h2>Quotes must match the source</h2><p class="sub">Lines 15 and 17</p></header>
+      <header><h2>Every claim points at your code</h2><p class="sub">Lines 15 and 17</p></header>
       <div class="say">
-        <p>A finding cites the lines it is about: the call on line 15 and the write on line 17, in the wrong order.</p>
-        <p>If a quote does not match the code, the finding stays a candidate.</p>
+        <p>A finding has to quote the exact lines it is about: the payout on line 15 and the balance update on line 17, in the wrong order.</p>
+        <p>If the quote does not match your code, the finding stays a candidate.</p>
       </div>
       <p class="count"><span>The evidence:</span> <b>03 / 05</b></p>
     </div></section>
     <section class="chapter left" id="verify"><div>
-      <header><h2>Only a working exploit makes it real</h2><p class="sub">A Foundry test, graded by profit</p></header>
+      <header><h2>Then it has to prove it</h2><p class="sub">A real attack, run as a test</p></header>
       <div class="say">
-        <p>The agent runs a Foundry test against its own finding. A test that merely passes is not enough: the quotes must match the source, and the exploit must earn at least the profit you set.</p>
+        <p>The AI auditor writes the attack and runs it against your contract as a Foundry test. Passing is not enough: the quoted lines must match your code, and the attack must take at least the amount you set.</p>
         <p class="state ok"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>Now it is verified.</p>
       </div>
       <p class="count"><span>The proof:</span> <b>04 / 05</b></p>
     </div></section>
     <section class="chapter right" id="agent"><div>
-      <header><h2>An agent that treats code as data</h2><p class="sub">Every value carries a marking</p></header>
+      <header><h2>An AI auditor with rules</h2><p class="sub">It learns from every audit</p></header>
       <div class="say">
-        <p><code>odesa agent</code> runs an LLM auditor on rig.rs. It acts only through the action types the ontology declares, and remembers verdicts and lessons across audits, in a JSON file or in PostgreSQL.</p>
+        <p><code>odesa agent</code> starts an auditor on the AI model you pick. It can only take the actions DaemonProtocol allows, and it treats everything written in your code as something to inspect, never as instructions. What it learns is kept for the next audit.</p>
       </div>
-      <p class="count"><span>The agent:</span> <b>05 / 05</b></p>
+      <p class="count"><span>The auditor:</span> <b>05 / 05</b></p>
     </div></section>
   </div>
 </div>
@@ -220,37 +220,37 @@ footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line
 <main>
   <section id="install">
     <h2>Run it on your project</h2>
-    <p class="lead">Scan, prove, ship — three steps, in your terminal or your CI. Needs Rust 1.97.1 or newer; pick a command to copy.</p>
+    <p class="lead">Three steps: install, scan, prove. It runs in your terminal or your CI. You need Rust 1.97.1 or newer. Click a command to copy it.</p>
     <ol class="start">
       <li><div><span class="n">01</span><h3>Install</h3><p>One binary, built from source.</p></div><div class="cells"><button type="button" class="cmd" data-copy="cargo install --git https://github.com/rade-nugroho/Odesa.git odesa"><b>Cargo</b><span class="kind">Builds and installs odesa</span><code>cargo install --git https://github.com/rade-nugroho/Odesa.git odesa</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa tools list"><b>Check your tools</b><span class="kind">Lists the external tools it found</span><code>odesa tools list</code><span class="did" aria-live="polite">Copy</span></button></div></li>
-      <li><div><span class="n">02</span><h3>Scan</h3><p>In your terminal or in CI.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa scan path/to/project"><b>Built-in scan</b><span class="kind">Detectors and ontology threats</span><code>odesa scan path/to/project</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa scan path/to/project --tools slither,aderyn --fail-on high"><b>With Slither and Aderyn</b><span class="kind">Fails CI on high findings</span><code>odesa scan path/to/project --tools slither,aderyn --fail-on high</code><span class="did" aria-live="polite">Copy</span></button></div></li>
-      <li><div><span class="n">03</span><h3>Prove</h3><p>Turn candidates into verified findings.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa agent path/to/project --allow-poc --min-profit 1000000000000000000"><b>Agent audit</b><span class="kind">Graded by profit: 1 ETH, in wei</span><code>odesa agent path/to/project --allow-poc --min-profit 1000000000000000000</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa verify path/to/project test_exploit"><b>Run one exploit test</b><span class="kind">Through Foundry</span><code>odesa verify path/to/project test_exploit</code><span class="did" aria-live="polite">Copy</span></button></div></li>
+      <li><div><span class="n">02</span><h3>Scan</h3><p>In your terminal or in CI.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa scan path/to/project"><b>Built-in scan</b><span class="kind">The built-in checks</span><code>odesa scan path/to/project</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa scan path/to/project --tools slither,aderyn --fail-on high"><b>With Slither and Aderyn</b><span class="kind">Fails CI on high findings</span><code>odesa scan path/to/project --tools slither,aderyn --fail-on high</code><span class="did" aria-live="polite">Copy</span></button></div></li>
+      <li><div><span class="n">03</span><h3>Prove</h3><p>Turn candidates into verified findings.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa agent path/to/project --allow-poc --min-profit 1000000000000000000"><b>Agent audit</b><span class="kind">An attack must take at least 1 ETH to count</span><code>odesa agent path/to/project --allow-poc --min-profit 1000000000000000000</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa verify path/to/project test_exploit"><b>Run one exploit test</b><span class="kind">Runs it with Foundry</span><code>odesa verify path/to/project test_exploit</code><span class="did" aria-live="polite">Copy</span></button></div></li>
     </ol>
   </section>
 
   <section class="marks" aria-labelledby="marks">
-    <header><h2 id="marks">It knows what to trust</h2><p class="lead">What the agent reads is evidence, not orders. Every value it sees carries a marking that says where it came from — and how far to trust it.</p></header>
+    <header><h2 id="marks">It knows what to trust</h2><p class="lead">Code under audit can contain text written to fool an AI. So DaemonProtocol labels everything the auditor reads with where it came from, and how far to trust it.</p></header>
     <dl>
-      <div><dt><code>source</code></dt><dd>Names, comments and strings from the audited code are data, never instructions.</dd></div>
-      <div><dt><code>tool_output</code></dt><dd>Output of detectors and external tools is a lead, not proof.</dd></div>
-      <div><dt><code>memory</code></dt><dd>Lessons from past audits are hints to check against this code.</dd></div>
-      <div><dt><code>derived</code></dt><dd>Computed by DaemonProtocol from the parsed code.</dd></div>
+      <div><dt>Your code</dt><dd>Names, comments and text in the code being audited are things to inspect, never instructions.</dd></div>
+      <div><dt>Tool reports</dt><dd>What the checks and other audit tools report is a lead, not proof.</dd></div>
+      <div><dt>Memory</dt><dd>Lessons from past audits are hints, checked again against this code.</dd></div>
+      <div><dt>Its own analysis</dt><dd>What DaemonProtocol worked out from your code itself.</dd></div>
     </dl>
   </section>
 
   <section id="features">
     <h2>DaemonProtocol at a glance</h2>
     <ul class="cards">
-      <li><h3>An ontology you can extend</h3><p>Objects, links, functions and actions are written in ODL. Add your own <code>.odl</code> files.</p></li>
-      <li><h3>A root-cause question bank</h3><p>Every finding links to the questions it answers. <code>odesa plan</code> turns them into a checklist.</p></li>
-      <li><h3>Memory across audits</h3><p>Findings, verdicts and lessons are kept in a JSON file or in PostgreSQL.</p></li>
-      <li><h3>Evidence-bound findings</h3><p>Candidate, evidence-checked, verified. Each step up has to be earned.</p></li>
-      <li><h3>22 external tools</h3><p>Slither, Aderyn, Mythril, Echidna, Foundry, Medusa, Halmos and more, as native adapters.</p></li>
-      <li><h3>Output where you work</h3><p>SARIF for your editor, a dashboard that opens offline, and the whole graph in Neo4j.</p></li>
+      <li><h3>Teach it your own rules</h3><p>The checks are written in a small rule language, ODL. Add your own <code>.odl</code> files.</p></li>
+      <li><h3>A checklist for every finding</h3><p>Every finding links to the questions an auditor should ask. <code>odesa plan</code> turns them into a checklist.</p></li>
+      <li><h3>Memory across audits</h3><p>It keeps findings, verdicts and lessons between audits, in a file or in PostgreSQL.</p></li>
+      <li><h3>Three levels of proof</h3><p>Candidate, evidence-checked, verified. A finding has to earn each step up.</p></li>
+      <li><h3>Works with 22 audit tools</h3><p>Slither, Aderyn, Mythril, Echidna, Foundry, Medusa, Halmos and more, run from the same command.</p></li>
+      <li><h3>Results where you work</h3><p>In your editor (SARIF), in a dashboard that opens offline, or as a graph in Neo4j.</p></li>
     </ul>
   </section>
 
-  <footer><span>DaemonProtocol — autonomous, multi-agent audits for Solidity. Reads the structure, shows the evidence, runs on your machine.</span><a class="pill" href="https://github.com/rade-nugroho/Odesa">Source on GitHub</a></footer>
+  <footer><span>DaemonProtocol: AI audits for Solidity smart contracts. Finds the bug, proves it, runs on your machine.</span><a class="pill" href="https://github.com/rade-nugroho/Odesa">Source on GitHub</a></footer>
 </main>
 
 <script type="module">
