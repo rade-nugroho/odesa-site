@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation | DaemonProtocol</title>
+<meta name="description" content="How to use DaemonProtocol: get an account, run an audit, read the results, buy credits and invite your team.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E11D48'/%3E%3Cg fill='none' stroke='%23F8FAFC' transform='translate(12 6.1) scale(.057)'%3E%3Ccircle cx='367.5' cy='453.5' r='140.75' stroke-width='74'/%3E%3Cpath d='M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6' stroke-width='62'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* Colours, fonts, header and footer are copied from ../index.html; there is no shared stylesheet. Change them in both. */
+:root{
+  color-scheme:dark;
+  --night:#0a0506; --panel:#120609; --crimson:#e11d48; --ember:#ff5a78; --white:#f8fafc; --soft:#c9bcc0; --line:rgba(248,250,252,.14);
+  --wide:Michroma,"Arial Black",Arial,sans-serif; --sans:"Chakra Petch","Helvetica Neue",Arial,sans-serif;
+  --bar:5rem; --edge:clamp(1.25rem,2.1vw,3rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:var(--white);font:400 1.0625rem/1.5 var(--sans)}
+a{color:inherit}
+p,h1,h2,h3,ul,ol,dl,dd{margin:0} ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+h1,h2,h3,.mark{font-family:var(--wide);font-weight:400;-webkit-text-stroke:.022em currentColor;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+.jump{position:fixed;left:var(--edge);top:-80px;z-index:9;background:var(--white);color:var(--night);padding:12px 16px}
+.jump:focus{top:12px}
+
+/* header: a full-width bar that condenses into a pill once the page is scrolled */
+.top{position:fixed;z-index:6;inset:0 0 auto;padding:.5rem var(--edge) 0;pointer-events:none}
+.top::before{content:"";position:absolute;z-index:-1;inset:0;background:#000;pointer-events:none}
+.bar{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%;height:4rem;margin:0 auto;border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1),height .45s,padding .45s,background-color .3s,box-shadow .3s}
+.top.small .bar{width:min(100%,46rem);height:3.5rem;padding:0 .375rem 0 1rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.links{display:flex;position:absolute;left:50%;transform:translateX(-50%)}
+.links a,.in,.row{display:flex;align-items:center;height:2.5rem;padding:0 1rem;border-radius:999px;font:600 .875rem/1 var(--sans);color:var(--soft);text-decoration:none;transition:color .2s,background-color .2s}
+.links a:hover,.in:hover,.row:hover,.links [aria-current],.row[aria-current]{color:var(--white);background:#262626}
+.acts{display:flex;align-items:center;gap:.25rem}
+.top.small .acts>.in{display:none}
+.top.small .links{position:static;transform:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding:0 1.25rem;border-radius:999px;background:var(--white);color:var(--night);font:600 .875rem/1 var(--sans);text-decoration:none;transition:background-color .2s}
+.cta:hover{background:#d4d4d4}
+.burger{display:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.menu{pointer-events:auto;margin-top:.5rem;padding:.5rem;border-radius:1.875rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.row{height:3rem;border-radius:1.375rem;font-size:.9375rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding-top:.5rem} .two .in{justify-content:center;height:2.75rem;border:1px solid #262626;color:var(--white)}
+.mark{font-size:1.125rem;text-decoration:none;padding:.5rem 0}
+
+/* the docs */
+main{--side:max(var(--edge),calc(50vw - 600px));padding:calc(var(--bar) + 3.5rem) var(--side) 3rem}
+h1{font-size:clamp(1.25rem,7vw,3.25rem);line-height:1.15}
+.lead{max-width:42rem;margin-top:1rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:4.5rem;margin-top:3.5rem}
+.toc{position:sticky;top:calc(var(--bar) + 1.5rem);align-self:start;font-size:.9375rem}
+.toc h2{font:600 .8125rem/1 var(--sans);-webkit-text-stroke:0;letter-spacing:.06em;color:var(--soft)}
+.toc ol{margin-top:.75rem;border-left:1px solid var(--line)}
+.toc a{display:block;padding:.45rem 0 .45rem 1rem;margin-left:-1px;border-left:1px solid transparent;color:var(--soft);text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--white);border-color:var(--crimson)}
+article{max-width:42rem}
+article section{scroll-margin-top:calc(var(--bar) + 1.5rem)}
+article section+section{margin-top:4.5rem;padding-top:4.5rem;border-top:1px solid var(--line)}
+article h2{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.25}
+article h3{margin-top:2.5rem;font-size:1.0625rem;line-height:1.45;-webkit-text-stroke-width:.012em;letter-spacing:0;text-transform:none}
+article p,article li,article dd{color:var(--soft)}
+article p,article ol,article ul,article dl{margin-top:.9rem}
+article a{color:var(--white);text-underline-offset:3px}
+article a:hover{color:var(--ember)}
+article b{color:var(--white);font-weight:600}
+.steps{counter-reset:step}
+.steps li,.dots li{position:relative;padding-left:2.5rem} .steps li+li,.dots li+li{margin-top:.6rem}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:.05rem;display:grid;place-items:center;width:1.6rem;height:1.6rem;border:1px solid var(--line);border-radius:50%;font:600 .8125rem/1 var(--sans);color:var(--white)}
+.dots li{padding-left:1.4rem}
+.dots li::before{content:"";position:absolute;left:.1rem;top:.6rem;width:7px;height:7px;background:var(--crimson)}
+.terms{border:1px solid var(--line);background:var(--panel)}
+.terms div{padding:1.1rem 1.25rem} .terms div+div{border-top:1px solid var(--line)}
+.terms dt{font-weight:600} .terms dd{margin-top:.25rem}
+.note{padding:.9rem 1.1rem;border-left:2px solid var(--crimson);background:var(--panel)}
+
+/* footer: a rounded card with faint light columns rising behind the links */
+.end{margin-top:6.5rem}
+.card{position:relative;overflow:hidden;border-radius:1.5rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1);padding:clamp(2rem,5vw,4rem)}
+.glow{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none} .glow i{flex:1}
+.cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.cols p{max-width:24rem;margin-top:1.25rem;font-size:1.0625rem;color:var(--soft)}
+.cols nav{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.cols h2{font-size:1.0625rem;line-height:1.45;-webkit-text-stroke-width:.012em;letter-spacing:0;text-transform:none}
+.cols li{margin-top:.75rem} .cols li a{color:var(--soft);text-decoration:none;transition:color .2s} .cols li a:hover{color:var(--white)}
+.copy{margin-top:2.5rem;text-align:center;font-size:.875rem;color:var(--soft)}
+
+@media (max-width:1023px){
+  .cols{grid-template-columns:1fr}
+  .links,.acts>.in,.acts>.cta{display:none} .burger{display:flex}
+  .grid{grid-template-columns:minmax(0,1fr);gap:3rem;margin-top:2.5rem}
+  .toc{position:static;padding:1.25rem 1.5rem;border:1px solid var(--line);background:var(--panel)}
+  .toc ol{border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:0 1.5rem}
+  .toc a{padding-left:0;border:0}
+}
+@media (max-width:767px){
+  :root{--bar:4rem}
+  body{font-size:1rem}
+  .mark{font-size:clamp(.7rem,3.75vw,1.125rem)}
+  main{padding-top:calc(var(--bar) + 2.5rem)}
+  article section+section{margin-top:3.5rem;padding-top:3.5rem} .end{margin-top:4.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="jump" href="#content">Skip to the content</a>
+
+<header class="top">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="../"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a>
+    <ul class="links"><li><a href="./" aria-current="page">Documentation</a></li><li><a href="../#pricing">Pricing</a></li></ul>
+    <div class="acts"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </nav>
+  <div class="menu" id="menu" hidden>
+    <a class="row" href="./" aria-current="page">Documentation</a><a class="row" href="../#pricing">Pricing</a>
+    <div class="two"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now</a></div>
+  </div>
+</header>
+
+<main id="content">
+  <h1>Documentation</h1>
+  <p class="lead">How to use DaemonProtocol, one step at a time.</p>
+
+  <div class="grid">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#audit">Run an audit</a></li>
+        <li><a href="#results">Read your results</a></li>
+        <li><a href="#credits">Credits and payment</a></li>
+        <li><a href="#team">Your team</a></li>
+        <li><a href="#help">Help</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Getting started</h2>
+        <p>Accounts are opened by invite. There is no public sign-up form.</p>
+
+        <h3>Get your account</h3>
+        <ol class="steps">
+          <li>Ask us for an account. We send you an invite link.</li>
+          <li>Open the link.</li>
+          <li>Choose a password of at least 12 characters.</li>
+          <li>Press <b>Save and sign in</b>. You are in.</li>
+        </ol>
+        <p>The link works once and lasts 7 days. A new account starts with 500 free credits.</p>
+
+        <h3>Sign in</h3>
+        <!-- TODO wallet sign-in -->
+        <ol class="steps">
+          <li>Go to the <a href="https://dashboard.daemonprotocol.com/login">sign-in page</a>.</li>
+          <li>Enter your email and password.</li>
+          <li>Press <b>Sign in</b>.</li>
+        </ol>
+        <p>You stay signed in for 7 days. After 10 wrong tries, wait 15 minutes.</p>
+      </section>
+
+      <section id="audit" aria-labelledby="audit-title">
+        <h2 id="audit-title">Run an audit</h2>
+        <p>An audit reads your code and looks for bugs. Your code is read, never run.</p>
+
+        <h3>Add your code</h3>
+        <ol class="steps">
+          <li>Open <b>Files</b>.</li>
+          <li>Press <b>New folder</b> and name your project.</li>
+          <li>Press <b>Upload</b> and pick your source files.</li>
+        </ol>
+        <p>Your workspace holds up to 50 MB and 5,000 files. Only text files upload, and a <b>.git</b> folder is not accepted.</p>
+
+        <h3>Start the audit</h3>
+        <ol class="steps">
+          <li>Open <b>Tasks</b> and press <b>New task</b>.</li>
+          <li>Choose your project folder.</li>
+          <li>If you like, say what is in scope, out of scope, or already known.</li>
+          <li>Press <b>Create and start audit</b>.</li>
+        </ol>
+        <p>One audit runs at a time per account.</p>
+
+        <h3>Follow the work</h3>
+        <p>The audit runs on our servers. You can close the tab and come back later.</p>
+        <ul class="dots">
+          <li>Open the task to watch each step as it happens.</li>
+          <li>Press <b>Stop</b> to end it early. You pay only for the work done.</li>
+          <li>When it ends, the task shows <b>Finished</b>.</li>
+        </ul>
+
+        <h3>Scan without credits</h3>
+        <p>Press <b>Re-scan project</b> on the Tasks page. It runs the built-in checks and costs no credits.</p>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Read your results</h2>
+        <p>Every finding has a level. It tells you how far the finding has been checked.</p>
+
+        <h3>The three levels</h3>
+        <dl class="terms">
+          <div><dt>Candidate</dt><dd>A check flagged this code. It is a lead, not yet a bug.</dd></div>
+          <div><dt>Evidence-checked</dt><dd>Every line the finding quotes was found in your code.</dd></div>
+          <div><dt>Verified</dt><dd>A working attack proved the bug.</dd></div>
+        </dl>
+        <p>Treat anything below verified as a lead to confirm.</p>
+        <p class="note">Attack proofs are not switched on for hosted accounts yet. Today, hosted findings go up to evidence-checked.</p>
+
+        <h3>Where to look</h3>
+        <ul class="dots">
+          <li><b>Findings</b> lists every finding with its evidence. You can filter it.</li>
+          <li><b>Report</b>, a tab on each task, shows the report that audit wrote.</li>
+          <li><b>Reports</b> keeps the written reports of all your audits.</li>
+          <li><b>Rejected</b> shows claims that failed the evidence check.</li>
+        </ul>
+      </section>
+
+      <section id="credits" aria-labelledby="credits-title">
+        <h2 id="credits-title">Credits and payment</h2>
+        <p>Audits use credits. Scans and reading reports are free.</p>
+
+        <h3>How credits are used</h3>
+        <ul class="dots">
+          <li>The cost depends on how much AI work the audit needs.</li>
+          <li>When an audit starts, we set aside the most it could cost.</li>
+          <li>When it ends, you are charged only for what it used.</li>
+          <li>An audit that stops early is still charged for the work done.</li>
+        </ul>
+        <p>With too few credits, an audit does not start. Your account page shows each audit and what it cost.</p>
+
+        <h3>Plans and top-ups</h3>
+        <p>There are three plans: Starter, Pro and Team. Your account page shows each price and its credits.</p>
+        <ul class="dots">
+          <li>A plan lasts 30 days. It does not renew by itself.</li>
+          <li>Plan credits expire when the plan ends.</li>
+          <li>A top-up adds credits that do not expire. It needs a running plan.</li>
+          <li>Free credits do not expire either.</li>
+        </ul>
+        <p>Credits are spent in this order: free, plan, then top-up.</p>
+
+        <h3>Pay with USDC</h3>
+        <p>You pay in USDC on Solana, from your own wallet. Only the account owner can buy.</p>
+        <ol class="steps">
+          <li>On your account page, choose a plan or a top-up.</li>
+          <li>A pay page opens with a QR code.</li>
+          <li>Scan it with a Solana wallet, such as Phantom or Solflare. Or press <b>Open in wallet</b>.</li>
+          <li>Approve the payment in your wallet.</li>
+          <li>Wait. The page updates by itself when your credits are ready.</li>
+        </ol>
+
+        <h3>Good to know</h3>
+        <ul class="dots">
+          <li>An invoice is open for 24 hours. After that, make a new one.</li>
+          <li>Always pay from the QR code or the button. A transfer typed in by hand is not matched to your invoice.</li>
+          <li>If you pay less than the price, you get credits but the plan does not start. Contact us to complete it.</li>
+          <li>You approve every payment yourself. We never hold your wallet keys.</li>
+          <li>If the pay page says <b>Test network</b>, do not send real funds.</li>
+        </ul>
+      </section>
+
+      <section id="team" aria-labelledby="team-title">
+        <h2 id="team-title">Your team</h2>
+        <p>An account holds up to 5 people, the owner included.</p>
+
+        <h3>Invite a member</h3>
+        <p>Only the owner can invite.</p>
+        <ol class="steps">
+          <li>Open your account's <b>Members</b> list.</li>
+          <li>Type the person's email and press <b>Invite</b>.</li>
+          <li>Copy the link and send it to them yourself.</li>
+        </ol>
+        <p>The link works once and lasts 7 days. It is shown only once, so copy it right away.</p>
+
+        <h3>Owner and member</h3>
+        <dl class="terms">
+          <div><dt>Owner</dt><dd>Everything a member can do, plus billing, API keys and invites.</dd></div>
+          <div><dt>Member</dt><dd>Runs audits and reads reports.</dd></div>
+        </dl>
+
+        <h3>API keys</h3>
+        <p>A key lets a script or build system use your account. Only the owner manages keys.</p>
+        <ol class="steps">
+          <li>Open <b>API keys</b> in your account.</li>
+          <li>Name the key and press <b>Create key</b>.</li>
+          <li>Copy the key now. It is not shown again.</li>
+        </ol>
+        <ul class="dots">
+          <li>A key can run audits and read reports. It cannot pay or invite.</li>
+          <li>An account has up to 10 keys.</li>
+          <li>Press <b>Revoke</b> to switch a key off for good.</li>
+        </ul>
+      </section>
+
+      <section id="help" aria-labelledby="help-title">
+        <h2 id="help-title">Help</h2>
+
+        <h3>Lost your password?</h3>
+        <p>There is no reset email. You get a new invite link and choose a new password.</p>
+        <ul class="dots">
+          <li>Members: ask your account owner for a new link.</li>
+          <li>Owners: ask us for a new link.</li>
+        </ul>
+        <p>A new password signs you out everywhere else.</p>
+
+        <h3>Invite link not working?</h3>
+        <p>It was already used, or it is older than 7 days. Ask for a new one.</p>
+
+        <h3>Which languages are supported?</h3>
+        <p>Solidity contracts and Rust projects.</p>
+
+        <h3>Audit will not start?</h3>
+        <ul class="dots">
+          <li>You may have too few credits. Buy a plan or a top-up.</li>
+          <li>Another audit may be running on your account. Wait for it, or stop it.</li>
+          <li>All audit slots may be busy. Try again in a few minutes.</li>
+        </ul>
+
+        <h3>Payment not showing?</h3>
+        <p>Keep the pay page open. It updates by itself once the network confirms your payment.</p>
+        <p>If you sent the money by hand, it is not matched by itself. Contact us.</p>
+      </section>
+    </article>
+  </div>
+
+  <footer class="end">
+    <div class="card">
+      <div class="glow" aria-hidden="true"><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:90%;background:linear-gradient(to top,rgba(255,255,255,0.10),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i></div>
+      <div class="cols">
+        <div><a class="mark" href="../"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a><p>AI auditors that find and prove contract bugs.</p></div>
+        <nav aria-label="Footer">
+          <div><h2>Product</h2><ul><li><a href="./">Documentation</a></li><li><a href="../#pricing">Pricing</a></li></ul></div>
+          <div><h2>Account</h2><ul><li><a href="https://dashboard.daemonprotocol.com/login">Sign in</a></li><li><a href="https://dashboard.daemonprotocol.com/login">Start now</a></li></ul></div>
+        </nav>
+      </div>
+    </div>
+    <p class="copy">© 2026 DaemonProtocol. All rights reserved.</p>
+  </footer>
+</main>
+
+<script type="module">
+const bar = document.querySelector('.top'), burger = bar.querySelector('.burger'), menu = document.getElementById('menu');
+const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+const onScroll = () => bar.classList.toggle('small', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+burger.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+</script>
+</body>
+</html>

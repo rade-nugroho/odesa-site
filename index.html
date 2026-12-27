@@ -31,17 +31,25 @@ code{font:.92em var(--code);font-variant-ligatures:none;color:var(--white)}
 .jump{position:fixed;left:var(--edge);top:-80px;z-index:9;background:var(--white);color:var(--night);padding:12px 16px}
 .jump:focus{top:12px}
 
-.top{position:fixed;z-index:6;inset:0 0 auto;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--edge)}
+/* After React Bits Pro navigation-17: a full-width bar that condenses into a pill once the page is scrolled. */
+.top{position:fixed;z-index:6;inset:0 0 auto;padding:.5rem var(--edge) 0;pointer-events:none}
+.bar{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%;height:4rem;margin:0 auto;border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1),height .45s,padding .45s,background-color .3s,box-shadow .3s}
+.top.small .bar{width:min(100%,46rem);height:3.5rem;padding:0 .375rem 0 1rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.links{display:flex;position:absolute;left:50%;transform:translateX(-50%)}
+.links a,.in,.row{display:flex;align-items:center;height:2.5rem;padding:0 1rem;border-radius:999px;font:600 .875rem/1 var(--sans);color:var(--soft);text-decoration:none;transition:color .2s,background-color .2s}
+.links a:hover,.in:hover,.row:hover{color:var(--white);background:#262626}
+.acts{display:flex;align-items:center;gap:.25rem}
+.top.small .acts>.in{display:none}
+.top.small .links{position:static;transform:none}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding:0 1.25rem;border-radius:999px;background:var(--white);color:var(--night);font:600 .875rem/1 var(--sans);text-decoration:none;transition:background-color .2s}
+.cta:hover{background:#d4d4d4}
+.burger{display:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.menu{pointer-events:auto;margin-top:.5rem;padding:.5rem;border-radius:1.875rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.row{height:3rem;border-radius:1.375rem;font-size:.9375rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding-top:.5rem} .two .in{justify-content:center;height:2.75rem;border:1px solid #262626;color:var(--white)}
 .top::before{content:"";position:absolute;z-index:-1;inset:0 0 -1.5rem;background:linear-gradient(rgba(10,2,4,.86),rgba(10,2,4,0));pointer-events:none}
-html:not(.scrolly) .top{background:var(--night)}
+html:not(.scrolly) .top::before{inset:0;background:var(--night)}
 .mark{font-size:1.125rem;text-decoration:none;padding:.5rem 0}
-.top nav{display:flex;gap:.4rem}
-/* a pill with cut corners: the outer shape is the wire, the inner one the fill */
-.pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.15rem;font:600 .8125rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.pill::before,.pill::after{content:"";position:absolute;z-index:-1;inset:.45rem 0;clip-path:var(--cut);background:var(--wire)}
-.pill::after{inset:calc(.45rem + 1px) 1.5px;background:var(--night);transition:background-color .15s}
-.pill:hover::after{background:var(--crimson)}
-.pill.go::before,.pill.go::after{background:var(--crimson)} .pill.go:hover::after{background:var(--scarlet)}
 
 /* ---------- the journey ---------- */
 .journey{position:relative}
@@ -55,11 +63,8 @@ html:not(.scrolly) .top{background:var(--night)}
 @keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-90px,60px)}33%{transform:translate(70px,-110px)}50%{transform:translate(-40px,-80px)}67%{transform:translate(110px,30px)}83%{transform:translate(-120px,-30px)}}
 .node{position:absolute;z-index:1;left:0;top:0;opacity:0;font:600 .875rem/1 var(--code);padding:.35rem .5rem;background:rgba(10,2,4,.72);white-space:nowrap;will-change:transform}
 .hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;padding:var(--bar) var(--edge) 1.75rem;display:flex;flex-direction:column;justify-content:flex-end}
-.hero h1{font-size:min(4.95vw,7rem);line-height:1.1;white-space:nowrap}
-.trio{display:flex;align-items:center;gap:1.5rem;margin:.5rem 0 1.75rem;font-weight:600;font-size:.9375rem;letter-spacing:.04em;text-transform:uppercase}
-.trio i{flex:1;height:1px;background:var(--line)}
+.hero h1{font-size:min(4.95vw,7rem);line-height:1.1;white-space:nowrap;margin-bottom:1.5rem}
 .foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2rem}
-.log{font:.8125rem/1.6 var(--code);color:var(--soft)} .log li:last-child{color:var(--ember)}
 .foot>p{justify-self:end;max-width:31rem}
 .skip{font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;padding:.75rem}
 .skip::after{content:"";display:block;width:9px;height:9px;margin:.35rem auto 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
@@ -97,7 +102,7 @@ html:not(.scrolly) .top{background:var(--night)}
 .rail.on .skip{opacity:1;visibility:visible}
 
 /* ---------- after the journey ---------- */
-main{--side:max(var(--edge),calc(50vw - 600px));position:relative;z-index:3;background:#000;padding:0 var(--side)}
+main{--side:max(var(--edge),calc(50vw - 600px));position:relative;z-index:3;background:#000;padding:0 var(--side) 3rem}
 /* sticks under the menu, so text scrolls behind black instead of behind the menu's words */
 main::before{content:"";display:block;position:sticky;z-index:1;top:0;height:var(--bar);margin:0 calc(-1*var(--side)) calc(-1*var(--bar));background:#000}
 main section:not(.marks){padding:6.5rem 0 0}
@@ -105,27 +110,28 @@ main h2{font-size:clamp(1.5rem,3.3vw,2.9rem);line-height:1.2}
 main h3{font-size:1.0625rem;line-height:1.45;-webkit-text-stroke-width:.012em;letter-spacing:0;text-transform:none}
 main p,main dd{color:var(--soft)}
 .lead{max-width:42rem;margin-top:1rem}
-#install{text-align:center} #install .lead{margin-inline:auto}
-.start{margin-top:2.5rem;text-align:left;border:1px solid var(--line);border-top:1px solid var(--crimson)}
-.start>li{display:grid;grid-template-columns:17rem 1fr} .start>li+li{border-top:1px solid var(--line)}
-.start>li>div:first-child{padding:1.4rem 1.5rem;display:grid;grid-template-columns:2rem 1fr;align-content:center}
-.start .n{color:var(--ember);font:.8125rem/1.6 var(--code)} .start p{grid-column:2;font-size:.9375rem}
-.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.cmd{position:relative;text-align:left;background:none;color:inherit;font:inherit;border:0;border-left:1px solid var(--line);padding:1.4rem 4.5rem 1.4rem 1.4rem;cursor:pointer;display:flex;flex-direction:column;gap:.2rem;transition:background-color .15s}
-.cmd:hover{background:#1b060c} .cmd:focus-visible{outline-offset:-3px}
-.cmd b{font:400 .9375rem/1.5 var(--wide)} .kind{font-size:.875rem;color:var(--soft)}
-.cmd code{margin-top:.5rem;font-size:.8125rem;line-height:1.6;overflow-wrap:anywhere}
-.did{position:absolute;right:1.1rem;top:1.4rem;font-weight:600;font-size:.8125rem;color:var(--ember)}
 .marks{margin-top:6.5rem;border:1px solid var(--line);background:linear-gradient(100deg,#2b0610,#0a0204 62%);overflow:hidden}
 .marks header{padding:3rem 2rem}
 .marks dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#000}
 .marks dl div{padding:1.5rem} .marks dl div+div{border-left:1px solid var(--line)}
 .marks dt{font-weight:600} .marks dd{margin-top:.5rem;font-size:.9688rem}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+main section{scroll-margin-top:5rem} .lead{margin-top:1rem} .plans .price{margin-top:1rem;font-size:2.25rem;font-weight:600;color:#fff;line-height:1.1} .plans .price span{font-size:1rem;font-weight:400;opacity:.7}
 .cards li{border:1px solid var(--line);background:var(--panel);padding:1.75rem 1.5rem} .cards p{margin-top:.75rem}
-footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;color:var(--soft)}
+
+/* After React Bits Pro footer-5: a rounded card with faint light columns rising behind the links. */
+.end{margin-top:6.5rem}
+.card{position:relative;overflow:hidden;border-radius:1.5rem;background:#171717;box-shadow:0 0 0 1px rgba(255,255,255,.1);padding:clamp(2rem,5vw,4rem)}
+.glow{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none} .glow i{flex:1}
+.cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.cols p{max-width:24rem;margin-top:1.25rem;font-size:1.0625rem}
+.cols nav{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.cols li{margin-top:.75rem} .cols li a{color:var(--soft);text-decoration:none;transition:color .2s} .cols li a:hover{color:var(--white)}
+.copy{margin-top:2.5rem;text-align:center;font-size:.875rem}
 
 @media (max-width:1023px){
+  .cols{grid-template-columns:1fr}
+  .links,.acts>.in,.acts>.cta{display:none} .burger{display:flex}
   .scrolly .chapter>div{width:auto;max-width:40rem;margin:0!important;padding-bottom:1.25rem;justify-content:flex-end}
   .scrolly .say{margin:1rem 0 1rem} .scrolly .say::before,.scrolly .chapter>div::before{content:none}
   .scrolly .stage::after{inset:36% 0 0;background:linear-gradient(rgba(10,2,4,0),rgba(10,2,4,.88) 34%)}
@@ -134,18 +140,16 @@ footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line
   .foot{grid-template-columns:1fr auto} .foot>p{grid-column:1/-1;grid-row:1;justify-self:start}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marks dl{grid-template-columns:repeat(2,minmax(0,1fr))} .marks dl div:nth-child(3){border-left:0} .marks dl div:nth-child(n+3){border-top:1px solid var(--line)}
-  .start>li{grid-template-columns:1fr} .cells{border-top:1px solid var(--line)} .cmd:first-child{border-left:0}
 }
 @media (max-width:1023px) and (orientation:portrait){.stage img{height:auto}}
 @media (max-width:767px){
   :root{--bar:4rem}
   body{font-size:1rem}
-  .top nav a:not(.go){display:none} .mark{font-size:clamp(.7rem,3.75vw,1.125rem)} .pill{padding:0 .95rem}
+  .mark{font-size:clamp(.7rem,3.75vw,1.125rem)}
   .hero h1{font-size:10vw;white-space:normal;line-height:1.14}
-  .trio{flex-direction:column;align-items:flex-start;gap:.1rem;margin:.75rem 0 1rem;font-size:.8125rem} .trio i{display:none}
   .chapter h2{font-size:1.375rem}
-  main section:not(.marks){padding-top:4.5rem} .marks,footer{margin-top:4.5rem}
-  .cells,.cards{grid-template-columns:minmax(0,1fr)} .cmd{border-left:0} .cmd+.cmd{border-top:1px solid var(--line)}
+  main section:not(.marks){padding-top:4.5rem} .marks,.end{margin-top:4.5rem}
+  .cards{grid-template-columns:minmax(0,1fr)}
   .marks header{padding:2rem 1.5rem}
   .count span{display:none} .node{font-size:.6875rem;padding:.25rem .35rem}
 }
@@ -153,64 +157,68 @@ footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line
 </style>
 </head>
 <body>
-<a class="jump" href="#install">Skip the tour</a>
+<a class="jump" href="#marks">Skip the tour</a>
 
 <header class="top">
-  <a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a>
-  <nav aria-label="Main"><a class="pill" href="#features">Features</a><a class="pill" href="https://github.com/rade-nugroho/Odesa">GitHub</a><a class="pill go" href="#install">Install</a></nav>
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a>
+    <ul class="links"><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#pricing">Pricing</a></li></ul>
+    <div class="acts"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </nav>
+  <div class="menu" id="menu" hidden>
+    <a class="row" href="https://docs.daemonprotocol.com">Documentation</a><a class="row" href="#pricing">Pricing</a>
+    <div class="two"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now</a></div>
+  </div>
 </header>
 
 <div class="journey">
   <div class="stage"><picture><source media="(max-width:1023px) and (orientation:portrait)" srcset="frames/tall/0000.webp" width="720" height="900"><img src="frames/wide/0000.webp" width="1600" height="900" alt="DaemonProtocol's crystal mark, built from metal type that spells out a smart contract, above the wet floor of a concrete hall"></picture></div>
-  <nav class="rail" aria-label="The audit, step by step"><ol><li><a href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Start</span></a></li><li><a href="#scan"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Map</span></a></li><li><a href="#detect"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Find</span></a></li><li><a href="#evidence"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Check</span></a></li><li><a href="#verify"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Prove</span></a></li><li><a href="#agent"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Auditor</span></a></li></ol><a class="skip" href="#install">Skip the tour</a></nav>
+  <nav class="rail" aria-label="The audit, step by step"><ol><li><a href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Start</span></a></li><li><a href="#scan"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Map</span></a></li><li><a href="#detect"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Find</span></a></li><li><a href="#evidence"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Check</span></a></li><li><a href="#verify"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Prove</span></a></li><li><a href="#agent"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg><span>Auditor</span></a></li></ol><a class="skip" href="#marks">Skip the tour</a></nav>
 
   <div class="screens">
     <div class="screen" id="top"><section class="hero">
       <h1>Proof, not warnings</h1>
-      <div class="trio"><span>Reads all your code</span><i></i><span>Proves every bug</span><i></i><span>Runs on your machine</span></div>
       <div class="foot">
-        <ul class="log" aria-hidden="true"><li>/ ReentrancyBank.sol</li><li>/ 35 lines loaded</li><li>/ scroll to start the audit</li></ul>
-        <a class="skip" href="#install">Skip the tour</a>
-        <p>Most audit tools hand you a long list of warnings and leave you to guess which ones matter. DaemonProtocol is a team of AI auditors that looks for the bugs that could drain your smart contract, then proves each one with a working attack. It runs on your own machine, with the AI model you pick.</p>
+        <span></span>
+        <a class="skip" href="#marks">Skip the tour</a>
+        <p>AI auditors that find and prove contract bugs.</p>
       </div>
     </section></div>
 
     <section class="chapter right" id="scan"><div>
-      <header><h2>First, it maps your code</h2><p class="sub">Every contract, function and variable</p></header>
+      <header><h2>Map your whole codebase</h2></header>
       <div class="say">
-        <p>DaemonProtocol reads every contract and draws a map of it: which function calls which, and which one changes what. Everything after this works from that one map.</p>
-        <p>The contract in front of you is ReentrancyBank, a sample that ships with DaemonProtocol. Each block is one character of it.</p>
+        <p>See how every contract and function connects.</p>
       </div>
       <p class="count"><span>The map:</span> <b>01 / 05</b></p>
     </div></section>
     <section class="chapter left" id="detect"><div>
-      <header><h2>Then it looks for known mistakes</h2><p class="sub">21 built-in checks</p></header>
+      <header><h2>Catch known mistakes early</h2></header>
       <div class="say">
-        <p>Here, <code>withdraw()</code> sends money out before it updates <code>balances</code>. That order is a classic way to get drained, called reentrancy, so a check flags it. Each flag comes with the questions an auditor would ask about it, from a bank of 240.</p>
+        <p>21 built-in checks flag risky code for you.</p>
         <p class="state"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>It is still only a candidate.</p>
       </div>
       <p class="count"><span>The lead:</span> <b>02 / 05</b></p>
     </div></section>
     <section class="chapter right" id="evidence"><div>
-      <header><h2>Every claim points at your code</h2><p class="sub">Lines 15 and 17</p></header>
+      <header><h2>See the exact lines</h2></header>
       <div class="say">
-        <p>A finding has to quote the exact lines it is about: the payout on line 15 and the balance update on line 17, in the wrong order.</p>
-        <p>If the quote does not match your code, the finding stays a candidate.</p>
+        <p>Every finding points to the lines at fault.</p>
       </div>
       <p class="count"><span>The evidence:</span> <b>03 / 05</b></p>
     </div></section>
     <section class="chapter left" id="verify"><div>
-      <header><h2>Then it has to prove it</h2><p class="sub">A real attack, run as a test</p></header>
+      <header><h2>Get proof, not guesses</h2></header>
       <div class="say">
-        <p>The AI auditor writes the attack and runs it against your contract as a Foundry test. Passing is not enough: the quoted lines must match your code, and the attack must take at least the amount you set.</p>
+        <p>Each bug is proven with a real attack.</p>
         <p class="state ok"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M7.5 1 13.5 7.5 10.5 17 7.5 19 4 16 1.5 8Z"/></svg>Now it is verified.</p>
       </div>
       <p class="count"><span>The proof:</span> <b>04 / 05</b></p>
     </div></section>
     <section class="chapter right" id="agent"><div>
-      <header><h2>An AI auditor with rules</h2><p class="sub">It learns from every audit</p></header>
+      <header><h2>Pick your AI auditor</h2></header>
       <div class="say">
-        <p><code>odesa agent</code> starts an auditor on the AI model you pick. It can only take the actions DaemonProtocol allows, and it treats everything written in your code as something to inspect, never as instructions. What it learns is kept for the next audit.</p>
+        <p>Choose the AI model; it follows strict rules.</p>
       </div>
       <p class="count"><span>The auditor:</span> <b>05 / 05</b></p>
     </div></section>
@@ -218,47 +226,60 @@ footer{margin-top:6.5rem;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line
 </div>
 
 <main>
-  <section id="install">
-    <h2>Run it on your project</h2>
-    <p class="lead">Three steps: install, scan, prove. It runs in your terminal or your CI. You need Rust 1.97.1 or newer. Click a command to copy it.</p>
-    <ol class="start">
-      <li><div><span class="n">01</span><h3>Install</h3><p>One binary, built from source.</p></div><div class="cells"><button type="button" class="cmd" data-copy="cargo install --git https://github.com/rade-nugroho/Odesa.git odesa"><b>Cargo</b><span class="kind">Builds and installs odesa</span><code>cargo install --git https://github.com/rade-nugroho/Odesa.git odesa</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa tools list"><b>Check your tools</b><span class="kind">Lists the external tools it found</span><code>odesa tools list</code><span class="did" aria-live="polite">Copy</span></button></div></li>
-      <li><div><span class="n">02</span><h3>Scan</h3><p>In your terminal or in CI.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa scan path/to/project"><b>Built-in scan</b><span class="kind">The built-in checks</span><code>odesa scan path/to/project</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa scan path/to/project --tools slither,aderyn --fail-on high"><b>With Slither and Aderyn</b><span class="kind">Fails CI on high findings</span><code>odesa scan path/to/project --tools slither,aderyn --fail-on high</code><span class="did" aria-live="polite">Copy</span></button></div></li>
-      <li><div><span class="n">03</span><h3>Prove</h3><p>Turn candidates into verified findings.</p></div><div class="cells"><button type="button" class="cmd" data-copy="odesa agent path/to/project --allow-poc --min-profit 1000000000000000000"><b>Agent audit</b><span class="kind">An attack must take at least 1 ETH to count</span><code>odesa agent path/to/project --allow-poc --min-profit 1000000000000000000</code><span class="did" aria-live="polite">Copy</span></button><button type="button" class="cmd" data-copy="odesa verify path/to/project test_exploit"><b>Run one exploit test</b><span class="kind">Runs it with Foundry</span><code>odesa verify path/to/project test_exploit</code><span class="did" aria-live="polite">Copy</span></button></div></li>
-    </ol>
-  </section>
-
   <section class="marks" aria-labelledby="marks">
-    <header><h2 id="marks">It knows what to trust</h2><p class="lead">Code under audit can contain text written to fool an AI. So DaemonProtocol labels everything the auditor reads with where it came from, and how far to trust it.</p></header>
+    <header><h2 id="marks">It knows what to trust</h2><p class="lead">It can't be fooled by text in code.</p></header>
     <dl>
-      <div><dt>Your code</dt><dd>Names, comments and text in the code being audited are things to inspect, never instructions.</dd></div>
-      <div><dt>Tool reports</dt><dd>What the checks and other audit tools report is a lead, not proof.</dd></div>
-      <div><dt>Memory</dt><dd>Lessons from past audits are hints, checked again against this code.</dd></div>
-      <div><dt>Its own analysis</dt><dd>What DaemonProtocol worked out from your code itself.</dd></div>
+      <div><dt>Your code</dt><dd>Inspected as evidence, never followed as instructions.</dd></div>
+      <div><dt>Tool reports</dt><dd>Treated as leads until they are proven.</dd></div>
+      <div><dt>Memory</dt><dd>Past lessons are rechecked against your code.</dd></div>
+      <div><dt>Its own analysis</dt><dd>Worked out directly from your own code.</dd></div>
     </dl>
   </section>
 
   <section id="features">
-    <h2>DaemonProtocol at a glance</h2>
+    <h2>What you can do</h2>
     <ul class="cards">
-      <li><h3>Teach it your own rules</h3><p>The checks are written in a small rule language, ODL. Add your own <code>.odl</code> files.</p></li>
-      <li><h3>A checklist for every finding</h3><p>Every finding links to the questions an auditor should ask. <code>odesa plan</code> turns them into a checklist.</p></li>
-      <li><h3>Memory across audits</h3><p>It keeps findings, verdicts and lessons between audits, in a file or in PostgreSQL.</p></li>
-      <li><h3>Three levels of proof</h3><p>Candidate, evidence-checked, verified. A finding has to earn each step up.</p></li>
-      <li><h3>Works with 22 audit tools</h3><p>Slither, Aderyn, Mythril, Echidna, Foundry, Medusa, Halmos and more, run from the same command.</p></li>
-      <li><h3>Results where you work</h3><p>In your editor (SARIF), in a dashboard that opens offline, or as a graph in Neo4j.</p></li>
+      <li><h3>Add your own rules</h3><p>Write checks for what matters to you.</p></li>
+      <li><h3>Get a review checklist</h3><p>Every finding comes with questions to ask.</p></li>
+      <li><h3>Reuse past audits</h3><p>It remembers findings and lessons between audits.</p></li>
+      <li><h3>Trust three proof levels</h3><p>Candidate, checked, verified: each step is earned.</p></li>
+      <li><h3>Use 22 audit tools</h3><p>Slither, Foundry, Mythril and more, in one place.</p></li>
+      <li><h3>Work where you are</h3><p>Results in your editor, dashboard or graph.</p></li>
     </ul>
   </section>
-
-  <footer><span>DaemonProtocol: AI audits for Solidity smart contracts. Finds the bug, proves it, runs on your machine.</span><a class="pill" href="https://github.com/rade-nugroho/Odesa">Source on GitHub</a></footer>
+  <section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="lead">Pay in USDC. Each plan lasts 30 days.</p>
+    <ul class="cards plans">
+      <li><h3>Starter</h3><p class="price">20 <span>USDC</span></p><p>1,000 credits for your first audits.</p></li>
+      <li><h3>Pro</h3><p class="price">100 <span>USDC</span></p><p>5,000 credits for regular audit work.</p></li>
+      <li><h3>Team</h3><p class="price">200 <span>USDC</span></p><p>10,000 credits for teams that audit often.</p></li>
+    </ul>
+    <p class="lead"><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now <span aria-hidden="true">→</span></a></p>
+  </section>
+  <footer class="end">
+    <div class="card">
+      <div class="glow" aria-hidden="true"><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:90%;background:linear-gradient(to top,rgba(255,255,255,0.10),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i></div>
+      <div class="cols">
+        <div><a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a><p>AI auditors that find and prove contract bugs.</p></div>
+        <nav aria-label="Footer">
+          <div><h3>Product</h3><ul><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+          <div><h3>Account</h3><ul><li><a href="https://dashboard.daemonprotocol.com/login">Sign in</a></li><li><a href="https://dashboard.daemonprotocol.com/login">Start now</a></li></ul></div>
+        </nav>
+      </div>
+    </div>
+    <p class="copy">© 2026 DaemonProtocol. All rights reserved.</p>
+  </footer>
 </main>
 
 <script type="module">
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const did = b.querySelector('.did');
-  try { await navigator.clipboard.writeText(b.dataset.copy); did.textContent = 'Copied'; } catch { did.textContent = 'Copy failed'; }
-  setTimeout(() => did.textContent = 'Copy', 1800);
-}));
+const bar = document.querySelector('.top'), burger = bar.querySelector('.burger'), menu = document.getElementById('menu');
+const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+const onScroll = () => bar.classList.toggle('small', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+burger.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
 // Reduced motion and data saver never load the scene; if it fails to load, the page falls back to the same plain layout.
 if (document.documentElement.classList.contains('scrolly')) {
