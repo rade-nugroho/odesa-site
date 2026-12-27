@@ -116,6 +116,7 @@ main p,main dd{color:var(--soft)}
 .marks dl div{padding:1.5rem} .marks dl div+div{border-left:1px solid var(--line)}
 .marks dt{font-weight:600} .marks dd{margin-top:.5rem;font-size:.9688rem}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+main section{scroll-margin-top:5rem} .lead{margin-top:1rem} .plans .price{margin-top:1rem;font-size:2.25rem;font-weight:600;color:#fff;line-height:1.1} .plans .price span{font-size:1rem;font-weight:400;opacity:.7}
 .cards li{border:1px solid var(--line);background:var(--panel);padding:1.75rem 1.5rem} .cards p{margin-top:.75rem}
 
 /* After React Bits Pro footer-5: a rounded card with faint light columns rising behind the links. */
@@ -161,11 +162,11 @@ main p,main dd{color:var(--soft)}
 <header class="top">
   <nav class="bar" aria-label="Main">
     <a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a>
-    <ul class="links"><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#">Pricing</a></li></ul>
+    <ul class="links"><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#pricing">Pricing</a></li></ul>
     <div class="acts"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </nav>
   <div class="menu" id="menu" hidden>
-    <a class="row" href="https://docs.daemonprotocol.com">Documentation</a><a class="row" href="#">Pricing</a>
+    <a class="row" href="https://docs.daemonprotocol.com">Documentation</a><a class="row" href="#pricing">Pricing</a>
     <div class="two"><a class="in" href="https://dashboard.daemonprotocol.com/login">Sign in</a><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now</a></div>
   </div>
 </header>
@@ -246,13 +247,23 @@ main p,main dd{color:var(--soft)}
       <li><h3>Work where you are</h3><p>Results in your editor, dashboard or graph.</p></li>
     </ul>
   </section>
+  <section id="pricing">
+    <h2>Simple pricing</h2>
+    <p class="lead">Pay in USDC. Each plan lasts 30 days.</p>
+    <ul class="cards plans">
+      <li><h3>Starter</h3><p class="price">20 <span>USDC</span></p><p>1,000 credits for your first audits.</p></li>
+      <li><h3>Pro</h3><p class="price">100 <span>USDC</span></p><p>5,000 credits for regular audit work.</p></li>
+      <li><h3>Team</h3><p class="price">200 <span>USDC</span></p><p>10,000 credits for teams that audit often.</p></li>
+    </ul>
+    <p class="lead"><a class="cta" href="https://dashboard.daemonprotocol.com/login">Start now <span aria-hidden="true">→</span></a></p>
+  </section>
   <footer class="end">
     <div class="card">
       <div class="glow" aria-hidden="true"><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:90%;background:linear-gradient(to top,rgba(255,255,255,0.10),transparent)"></i><i style="height:75%;background:linear-gradient(to top,rgba(255,255,255,0.08),transparent)"></i><i style="height:60%;background:linear-gradient(to top,rgba(255,255,255,0.06),transparent)"></i><i style="height:45%;background:linear-gradient(to top,rgba(255,255,255,0.04),transparent)"></i><i style="height:30%;background:linear-gradient(to top,rgba(255,255,255,0.02),transparent)"></i></div>
       <div class="cols">
         <div><a class="mark" href="#top"><svg viewBox="0 0 702 910" fill="none" stroke="currentColor" aria-hidden="true" style="height:1.5em;flex:none;vertical-align:-.4em;margin-right:.45em"><circle cx="367.5" cy="453.5" r="140.75" stroke-width="56"/><path d="M368.5 0V275.9L6 485.2M367 910V631.4L694 442.6" stroke-width="38"/></svg>DaemonProtocol</a><p>AI auditors that find and prove contract bugs.</p></div>
         <nav aria-label="Footer">
-          <div><h3>Product</h3><ul><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#">Pricing</a></li></ul></div>
+          <div><h3>Product</h3><ul><li><a href="https://docs.daemonprotocol.com">Documentation</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
           <div><h3>Account</h3><ul><li><a href="https://dashboard.daemonprotocol.com/login">Sign in</a></li><li><a href="https://dashboard.daemonprotocol.com/login">Start now</a></li></ul></div>
         </nav>
       </div>
